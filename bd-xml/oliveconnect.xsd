@@ -1,0 +1,937 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:simpleType name="TexteType">
+    <xs:restriction base="xs:token">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="DecimalPositifType">
+    <xs:restriction base="xs:decimal">
+      <xs:minExclusive value="0"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="DecimalPositifOuNulType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PourcentageType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0"/>
+      <xs:maxInclusive value="100"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="LatitudeType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="-90"/>
+      <xs:maxInclusive value="90"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="LongitudeType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="-180"/>
+      <xs:maxInclusive value="180"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ProfilType">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="agriculteur"/>
+      <xs:enumeration value="responsable_collecte"/>
+      <xs:enumeration value="chef_equipe"/>
+      <xs:enumeration value="responsable_logistique"/>
+      <xs:enumeration value="responsable_pressoir"/>
+      <xs:enumeration value="administrateur"/>
+      <xs:enumeration value="transporteur"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TypeRecolteType">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="planifiee"/>
+      <xs:enumeration value="urgente"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="StatutRecolteType">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="planifiee"/>
+      <xs:enumeration value="urgente"/>
+      <xs:enumeration value="en_cours"/>
+      <xs:enumeration value="terminee"/>
+      <xs:enumeration value="annulee"/>
+      <xs:enumeration value="refusee"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="StatutTourneeType">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="planifiee"/>
+      <xs:enumeration value="en_attente"/>
+      <xs:enumeration value="en_cours"/>
+      <xs:enumeration value="terminee"/>
+      <xs:enumeration value="annulee"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="StatutEtapeType">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="a_faire"/>
+      <xs:enumeration value="en_cours"/>
+      <xs:enumeration value="terminee"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TypeAlerteType">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="maturite_optimale"/>
+      <xs:enumeration value="pluie"/>
+      <xs:enumeration value="ravageurs"/>
+      <xs:enumeration value="autre"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="StatutAlerteType">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="nouvelle"/>
+      <xs:enumeration value="en_cours"/>
+      <xs:enumeration value="traitee"/>
+      <xs:enumeration value="rejetee"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="StatutRessourceType">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="disponible"/>
+      <xs:enumeration value="indisponible"/>
+      <xs:enumeration value="en_panne"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TypeMaterielType">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="filet"/>
+      <xs:enumeration value="vibrateur"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="StatutLivraisonType">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="en_attente"/>
+      <xs:enumeration value="affectee"/>
+      <xs:enumeration value="en_route"/>
+      <xs:enumeration value="retardee"/>
+      <xs:enumeration value="livree"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="QualiteType">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="A"/>
+      <xs:enumeration value="B"/>
+      <xs:enumeration value="C"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TypeIncidentType">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="panne"/>
+      <xs:enumeration value="retard"/>
+      <xs:enumeration value="benne_endommagee"/>
+      <xs:enumeration value="autre"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CanalNotificationType">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="sms"/>
+      <xs:enumeration value="email"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Référentiels -->
+
+  <xs:complexType name="PositionType">
+    <xs:sequence>
+      <xs:element name="latitude" type="LatitudeType"/>
+      <xs:element name="longitude" type="LongitudeType"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CompteType">
+    <xs:sequence>
+      <xs:element name="nom" type="TexteType"/>
+      <xs:element name="profil" type="ProfilType"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="VarieteType">
+    <xs:sequence>
+      <xs:element name="nom" type="TexteType"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="ParcelleType">
+    <xs:sequence>
+      <xs:element name="nom" type="TexteType"/>
+      <xs:element name="superficieHa" type="DecimalPositifType"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="varieteRef" type="xs:NCName" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="VergerType">
+    <xs:sequence>
+      <xs:element name="nom" type="TexteType"/>
+      <xs:element name="localite" type="TexteType"/>
+      <xs:element name="position" type="PositionType"/>
+      <xs:element name="parcelle" type="ParcelleType" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="agriculteurRef" type="xs:NCName" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="RessourceType" abstract="true">
+    <xs:sequence>
+      <xs:element name="libelle" type="TexteType"/>
+      <xs:element name="statut" type="StatutRessourceType"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="OuvrierType">
+    <xs:complexContent>
+      <xs:extension base="RessourceType">
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="TracteurType">
+    <xs:complexContent>
+      <xs:extension base="RessourceType">
+        <xs:sequence>
+          <xs:element name="immatriculation" type="TexteType"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="BenneType">
+    <xs:complexContent>
+      <xs:extension base="RessourceType">
+        <xs:sequence>
+          <xs:element name="capaciteKg" type="DecimalPositifType"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="MaterielType">
+    <xs:complexContent>
+      <xs:extension base="RessourceType">
+        <xs:sequence>
+          <xs:element name="type" type="TypeMaterielType"/>
+          <xs:element name="stock" type="xs:nonNegativeInteger"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="PressoirType">
+    <xs:sequence>
+      <xs:element name="nom" type="TexteType"/>
+      <xs:element name="localite" type="TexteType"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="VarietesType">
+    <xs:sequence>
+      <xs:element name="variete" type="VarieteType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="VergersType">
+    <xs:sequence>
+      <xs:element name="verger" type="VergerType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="RessourcesType">
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:element name="ouvrier" type="OuvrierType"/>
+      <xs:element name="tracteur" type="TracteurType"/>
+      <xs:element name="benne" type="BenneType"/>
+      <xs:element name="materiel" type="MaterielType"/>
+    </xs:choice>
+  </xs:complexType>
+
+  <xs:complexType name="PressoirsType">
+    <xs:sequence>
+      <xs:element name="pressoir" type="PressoirType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ReferentielsType">
+    <xs:sequence>
+      <xs:element name="varietes" type="VarietesType" minOccurs="0"/>
+      <xs:element name="vergers" type="VergersType" minOccurs="0"/>
+      <xs:element name="ressources" type="RessourcesType" minOccurs="0"/>
+      <xs:element name="pressoirs" type="PressoirsType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Données dynamiques importées -->
+
+  <xs:complexType name="MesureMeteoType">
+    <xs:sequence>
+      <xs:element name="horodatage" type="xs:dateTime"/>
+      <xs:element name="temperatureC" type="xs:decimal"/>
+      <xs:element name="pluieMm" type="DecimalPositifOuNulType"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="vergerRef" type="xs:NCName" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="MesureMaturiteType">
+    <xs:sequence>
+      <xs:element name="horodatage" type="xs:dateTime"/>
+      <xs:element name="maturitePct" type="PourcentageType"/>
+      <xs:element name="methodeObservation" type="TexteType" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="vergerRef" type="xs:NCName" use="required"/>
+    <xs:attribute name="parcelleRef" type="xs:NCName"/>
+  </xs:complexType>
+
+  <xs:complexType name="CapacitePressoirType">
+    <xs:sequence>
+      <xs:element name="date" type="xs:date"/>
+      <xs:element name="capaciteKg" type="DecimalPositifOuNulType"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="pressoirRef" type="xs:NCName" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="MesuresMeteoType">
+    <xs:sequence>
+      <xs:element name="mesureMeteo" type="MesureMeteoType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="MesuresMaturiteType">
+    <xs:sequence>
+      <xs:element name="mesureMaturite" type="MesureMaturiteType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CapacitesPressoirType">
+    <xs:sequence>
+      <xs:element name="capacitePressoir" type="CapacitePressoirType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="DonneesDynamiquesType">
+    <xs:sequence>
+      <xs:element name="mesuresMeteo" type="MesuresMeteoType" minOccurs="0"/>
+      <xs:element name="mesuresMaturite" type="MesuresMaturiteType" minOccurs="0"/>
+      <xs:element name="capacitesPressoir" type="CapacitesPressoirType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Collecte, alertes et livraison -->
+
+  <xs:complexType name="RecolteType">
+    <xs:sequence>
+      <xs:element name="type" type="TypeRecolteType"/>
+      <xs:element name="statut" type="StatutRecolteType"/>
+      <xs:element name="dateDeclaration" type="xs:dateTime"/>
+      <xs:element name="dateSouhaitee" type="xs:date"/>
+      <xs:element name="quantiteEstimeeKg" type="DecimalPositifType"/>
+      <xs:element name="motifRefus" type="TexteType" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="vergerRef" type="xs:NCName" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="AlerteType">
+    <xs:sequence>
+      <xs:element name="type" type="TypeAlerteType"/>
+      <xs:element name="statut" type="StatutAlerteType"/>
+      <xs:element name="horodatage" type="xs:dateTime"/>
+      <xs:element name="position" type="PositionType"/>
+      <xs:element name="description" type="TexteType"/>
+      <xs:element name="decision" type="TexteType" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="vergerRef" type="xs:NCName" use="required"/>
+    <xs:attribute name="agriculteurRef" type="xs:NCName" use="required"/>
+    <xs:attribute name="recolteRef" type="xs:NCName"/>
+  </xs:complexType>
+
+  <xs:complexType name="EtapeType">
+    <xs:sequence>
+      <xs:element name="statut" type="StatutEtapeType"/>
+      <xs:element name="avancementPct" type="PourcentageType"/>
+      <xs:element name="quantiteRecolteeKg" type="DecimalPositifOuNulType"/>
+    </xs:sequence>
+    <xs:attribute name="recolteRef" type="xs:NCName" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="AffectationType">
+    <xs:attribute name="ressourceRef" type="xs:NCName" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="TourneeType">
+    <xs:sequence>
+      <xs:element name="date" type="xs:date"/>
+      <xs:element name="statut" type="StatutTourneeType"/>
+      <xs:element name="etape" type="EtapeType" maxOccurs="unbounded"/>
+      <xs:element name="affectation" type="AffectationType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="chefEquipeRef" type="xs:NCName" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="LivraisonType">
+    <xs:sequence>
+      <xs:element name="statut" type="StatutLivraisonType"/>
+      <xs:element name="heureArriveePrevue" type="xs:dateTime"/>
+      <xs:element name="motifRetard" type="TexteType" minOccurs="0"/>
+      <xs:element name="chargementLot" type="ChargementLotType" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="tourneeRef" type="xs:NCName" use="required"/>
+    <xs:attribute name="benneRef" type="xs:NCName" use="required"/>
+    <xs:attribute name="pressoirRef" type="xs:NCName" use="required"/>
+    <xs:attribute name="transporteurRef" type="xs:NCName"/>
+  </xs:complexType>
+
+  <xs:complexType name="PeseeType">
+    <xs:sequence>
+      <xs:element name="poidsBrutKg" type="DecimalPositifType"/>
+      <xs:element name="tareKg" type="DecimalPositifOuNulType"/>
+      <xs:element name="poidsNetKg" type="DecimalPositifType"/>
+      <xs:element name="qualite" type="QualiteType"/>
+      <xs:element name="observation" type="TexteType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ReceptionType">
+    <xs:sequence>
+      <xs:element name="heureArrivee" type="xs:dateTime"/>
+      <xs:element name="reserve" type="TexteType" minOccurs="0"/>
+      <xs:element name="pesee" type="PeseeType" minOccurs="0"/>
+      <xs:element name="controleEcart" type="ControleEcartType" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="livraisonRef" type="xs:NCName" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="ReceptionHorsPlanningType">
+    <xs:sequence>
+      <xs:element name="heureArrivee" type="xs:dateTime"/>
+      <xs:element name="motif" type="TexteType"/>
+      <xs:element name="reserve" type="TexteType" minOccurs="0"/>
+      <xs:element name="pesee" type="PeseeType" minOccurs="0"/>
+      <xs:element name="chargementLot" type="ChargementLotType" minOccurs="0"/>
+      <xs:element name="justificationOrigine" type="TexteType" minOccurs="0"/>
+      <xs:element name="controleEcart" type="ControleEcartType" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="benneRef" type="xs:NCName" use="required"/>
+    <xs:attribute name="pressoirRef" type="xs:NCName" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="IncidentType">
+    <xs:sequence>
+      <xs:element name="type" type="TypeIncidentType"/>
+      <xs:element name="horodatage" type="xs:dateTime"/>
+      <xs:element name="position" type="PositionType"/>
+      <xs:element name="description" type="TexteType"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="livraisonRef" type="xs:NCName" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="NotificationType">
+    <xs:sequence>
+      <xs:element name="canal" type="CanalNotificationType"/>
+      <xs:element name="message" type="TexteType"/>
+      <xs:element name="dateEnvoi" type="xs:dateTime"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="destinataireRef" type="xs:NCName" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="IncidentsType">
+    <xs:sequence>
+      <xs:element name="incident" type="IncidentType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="NotificationsType">
+    <xs:sequence>
+      <xs:element name="notification" type="NotificationType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ComptesType">
+    <xs:sequence>
+      <xs:element name="compte" type="CompteType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="RecoltesType">
+    <xs:sequence>
+      <xs:element name="recolte" type="RecolteType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="AlertesType">
+    <xs:sequence>
+      <xs:element name="alerte" type="AlerteType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="LivraisonsType">
+    <xs:sequence>
+      <xs:element name="livraison" type="LivraisonType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ReceptionsType">
+    <xs:sequence>
+      <xs:element name="reception" type="ReceptionType" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="receptionHorsPlanning" type="ReceptionHorsPlanningType"
+          minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CalendrierRessourcesType">
+    <xs:sequence>
+      <xs:element name="journee" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="date" type="xs:date"/>
+            <xs:element name="statut" type="StatutRessourceType"/>
+          </xs:sequence>
+          <xs:attribute name="ressourceRef" type="xs:NCName" use="required"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="JournalImportsType">
+    <xs:sequence>
+      <xs:element name="import" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="horodatage" type="xs:dateTime"/>
+            <xs:element name="fichier" type="TexteType"/>
+            <xs:element name="type">
+              <xs:simpleType>
+                <xs:restriction base="xs:token">
+                  <xs:enumeration value="referentiels"/>
+                  <xs:enumeration value="donneesDynamiques"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:element>
+            <xs:element name="nombreEnregistrements" type="xs:nonNegativeInteger"/>
+          </xs:sequence>
+          <xs:attribute name="empreinte" type="xs:hexBinary"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="RapportRendementsType">
+    <xs:sequence>
+      <xs:element name="rendement" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="nomVerger" type="TexteType"/>
+            <xs:element name="superficieHa" type="DecimalPositifType"/>
+            <xs:element name="quantiteRecolteeKg" type="DecimalPositifOuNulType"/>
+            <xs:element name="rendementKgHa" type="DecimalPositifOuNulType"/>
+          </xs:sequence>
+          <xs:attribute name="vergerRef" type="xs:NCName" use="required"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="du" type="xs:date" use="required"/>
+    <xs:attribute name="au" type="xs:date" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="TourneesType">
+    <xs:sequence>
+      <xs:element name="tournee" type="TourneeType" minOccurs="0" maxOccurs="unbounded">
+        <xs:unique name="etapesDistinctes">
+          <xs:selector xpath="etape"/>
+          <xs:field xpath="@recolteRef"/>
+        </xs:unique>
+        <xs:unique name="affectationsDistinctes">
+          <xs:selector xpath="affectation"/>
+          <xs:field xpath="@ressourceRef"/>
+        </xs:unique>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="LotOlivesType">
+    <xs:sequence>
+      <xs:element name="poidsRecolteKg" type="DecimalPositifType"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="parcelleRef" type="xs:NCName" use="required"/>
+    <xs:attribute name="recolteRef" type="xs:NCName" use="required"/>
+    <xs:attribute name="tourneeRef" type="xs:NCName" use="required"/>
+    <xs:attribute name="agriculteurRef" type="xs:NCName" use="required"/>
+    <xs:attribute name="varieteRef" type="xs:NCName" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="LotsType">
+    <xs:sequence>
+      <xs:element name="lot" type="LotOlivesType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ChargementLotType">
+    <xs:sequence>
+      <xs:element name="poidsAnnonceKg" type="DecimalPositifType"/>
+    </xs:sequence>
+    <xs:attribute name="lotRef" type="xs:NCName" use="required"/>
+  </xs:complexType>
+
+  <xs:simpleType name="DecisionEcartType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="accepte"/>
+      <xs:enumeration value="refuse"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="ControleEcartType">
+    <xs:sequence>
+      <xs:element name="decision" type="DecisionEcartType"/>
+      <xs:element name="motif" type="TexteType"/>
+      <xs:element name="horodatage" type="xs:dateTime"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ApportTriturationType">
+    <xs:sequence>
+      <xs:element name="poidsKg" type="DecimalPositifType"/>
+    </xs:sequence>
+    <xs:attribute name="receptionRef" type="xs:NCName" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="TriturationType">
+    <xs:sequence>
+      <xs:element name="horodatage" type="xs:dateTime"/>
+      <xs:element name="huileKg" type="DecimalPositifType"/>
+      <xs:element name="apport" type="ApportTriturationType" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="pressoirRef" type="xs:NCName" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="TriturationsType">
+    <xs:sequence>
+      <xs:element name="trituration" type="TriturationType" minOccurs="0" maxOccurs="unbounded">
+        <xs:unique name="receptionUniqueParTrituration">
+          <xs:selector xpath="apport"/>
+          <xs:field xpath="@receptionRef"/>
+        </xs:unique>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="OrigineTracabiliteType">
+    <xs:sequence>
+      <xs:element name="agriculteur" type="TexteType"/>
+      <xs:element name="verger" type="TexteType"/>
+      <xs:element name="parcelle" type="TexteType"/>
+      <xs:element name="variete" type="TexteType"/>
+      <xs:element name="dateRecolte" type="xs:date"/>
+      <xs:element name="heureReception" type="xs:dateTime"/>
+      <xs:element name="justificationOrigine" type="TexteType" minOccurs="0"/>
+      <xs:element name="poidsAnnonceKg" type="DecimalPositifType"/>
+      <xs:element name="poidsNetKg" type="DecimalPositifType"/>
+      <xs:element name="ecartKg" type="xs:decimal"/>
+      <xs:element name="controleEcart" type="ControleEcartType" minOccurs="0"/>
+      <xs:element name="poidsUtiliseKg" type="DecimalPositifType"/>
+    </xs:sequence>
+    <xs:attribute name="lotRef" type="xs:NCName" use="required"/>
+    <xs:attribute name="parcelleRef" type="xs:NCName" use="required"/>
+    <xs:attribute name="recolteRef" type="xs:NCName" use="required"/>
+    <xs:attribute name="receptionRef" type="xs:NCName" use="required"/>
+    <xs:attribute name="livraisonRef" type="xs:NCName"/>
+  </xs:complexType>
+
+  <xs:complexType name="FicheTracabiliteType">
+    <xs:sequence>
+      <xs:element name="pressoir" type="TexteType"/>
+      <xs:element name="horodatage" type="xs:dateTime"/>
+      <xs:element name="poidsOlivesKg" type="DecimalPositifType"/>
+      <xs:element name="huileKg" type="DecimalPositifType"/>
+      <xs:element name="origine" type="OrigineTracabiliteType" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="triturationRef" type="xs:NCName" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="OliveConnectType">
+    <xs:sequence>
+      <xs:element name="comptes" type="ComptesType"/>
+      <xs:element name="referentiels" type="ReferentielsType"/>
+      <xs:element name="donneesDynamiques" type="DonneesDynamiquesType"/>
+      <xs:element name="recoltes" type="RecoltesType"/>
+      <xs:element name="alertes" type="AlertesType"/>
+      <xs:element name="tournees" type="TourneesType"/>
+      <xs:element name="livraisons" type="LivraisonsType"/>
+      <xs:element name="receptions" type="ReceptionsType"/>
+      <xs:element name="incidents" type="IncidentsType" minOccurs="0"/>
+      <xs:element name="notifications" type="NotificationsType" minOccurs="0"/>
+      <xs:element name="calendrierRessources" type="CalendrierRessourcesType" minOccurs="0"/>
+      <xs:element name="journalImports" type="JournalImportsType" minOccurs="0"/>
+      <xs:element name="lots" type="LotsType" minOccurs="0"/>
+      <xs:element name="triturations" type="TriturationsType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Racines des documents XML -->
+
+  <xs:element name="referentiels" type="ReferentielsType"/>
+
+  <xs:element name="donneesDynamiques" type="DonneesDynamiquesType"/>
+
+  <xs:element name="alerte" type="AlerteType"/>
+
+  <xs:element name="pesee" type="PeseeType"/>
+
+  <xs:element name="ficheTracabilite" type="FicheTracabiliteType"/>
+
+  <xs:element name="rapportRendements" type="RapportRendementsType">
+    <xs:unique name="unRendementParVerger">
+      <xs:selector xpath="rendement"/>
+      <xs:field xpath="@vergerRef"/>
+    </xs:unique>
+  </xs:element>
+
+  <xs:element name="oliveConnect" type="OliveConnectType">
+    <xs:key name="cleCompte">
+      <xs:selector xpath="comptes/compte"/>
+      <xs:field xpath="@id"/>
+    </xs:key>
+    <xs:key name="cleVariete">
+      <xs:selector xpath="referentiels/varietes/variete"/>
+      <xs:field xpath="@id"/>
+    </xs:key>
+    <xs:key name="cleVerger">
+      <xs:selector xpath="referentiels/vergers/verger"/>
+      <xs:field xpath="@id"/>
+    </xs:key>
+    <xs:key name="cleRessource">
+      <xs:selector xpath="referentiels/ressources/*"/>
+      <xs:field xpath="@id"/>
+    </xs:key>
+    <xs:key name="cleBenne">
+      <xs:selector xpath="referentiels/ressources/benne"/>
+      <xs:field xpath="@id"/>
+    </xs:key>
+    <xs:key name="clePressoir">
+      <xs:selector xpath="referentiels/pressoirs/pressoir"/>
+      <xs:field xpath="@id"/>
+    </xs:key>
+    <xs:key name="cleRecolte">
+      <xs:selector xpath="recoltes/recolte"/>
+      <xs:field xpath="@id"/>
+    </xs:key>
+    <xs:key name="cleTournee">
+      <xs:selector xpath="tournees/tournee"/>
+      <xs:field xpath="@id"/>
+    </xs:key>
+    <xs:key name="cleLivraison">
+      <xs:selector xpath="livraisons/livraison"/>
+      <xs:field xpath="@id"/>
+    </xs:key>
+
+    <xs:key name="cleParcelle">
+      <xs:selector xpath="referentiels/vergers/verger/parcelle"/>
+      <xs:field xpath="@id"/>
+    </xs:key>
+
+    <xs:key name="cleLot">
+      <xs:selector xpath="lots/lot"/>
+      <xs:field xpath="@id"/>
+    </xs:key>
+
+    <xs:key name="cleReception">
+      <xs:selector xpath="receptions/*"/>
+      <xs:field xpath="@id"/>
+    </xs:key>
+
+    <xs:keyref name="lotParcelle" refer="cleParcelle">
+      <xs:selector xpath="lots/lot"/>
+      <xs:field xpath="@parcelleRef"/>
+    </xs:keyref>
+
+    <xs:keyref name="lotRecolte" refer="cleRecolte">
+      <xs:selector xpath="lots/lot"/>
+      <xs:field xpath="@recolteRef"/>
+    </xs:keyref>
+
+    <xs:keyref name="lotTournee" refer="cleTournee">
+      <xs:selector xpath="lots/lot"/>
+      <xs:field xpath="@tourneeRef"/>
+    </xs:keyref>
+
+    <xs:keyref name="lotAgriculteur" refer="cleCompte">
+      <xs:selector xpath="lots/lot"/>
+      <xs:field xpath="@agriculteurRef"/>
+    </xs:keyref>
+
+    <xs:keyref name="lotVariete" refer="cleVariete">
+      <xs:selector xpath="lots/lot"/>
+      <xs:field xpath="@varieteRef"/>
+    </xs:keyref>
+
+    <xs:keyref name="chargementLivraisonLot" refer="cleLot">
+      <xs:selector xpath="livraisons/livraison/chargementLot"/>
+      <xs:field xpath="@lotRef"/>
+    </xs:keyref>
+
+    <xs:keyref name="chargementReceptionLot" refer="cleLot">
+      <xs:selector xpath="receptions/receptionHorsPlanning/chargementLot"/>
+      <xs:field xpath="@lotRef"/>
+    </xs:keyref>
+
+    <xs:keyref name="apportReception" refer="cleReception">
+      <xs:selector xpath="triturations/trituration/apport"/>
+      <xs:field xpath="@receptionRef"/>
+    </xs:keyref>
+
+    <xs:keyref name="triturationPressoir" refer="clePressoir">
+      <xs:selector xpath="triturations/trituration"/>
+      <xs:field xpath="@pressoirRef"/>
+    </xs:keyref>
+
+    <xs:keyref name="alerteRecolte" refer="cleRecolte">
+      <xs:selector xpath="alertes/alerte"/>
+      <xs:field xpath="@recolteRef"/>
+    </xs:keyref>
+
+    <xs:keyref name="maturiteParcelle" refer="cleParcelle">
+      <xs:selector xpath="donneesDynamiques/mesuresMaturite/mesureMaturite"/>
+      <xs:field xpath="@parcelleRef"/>
+    </xs:keyref>
+
+    <xs:keyref name="vergerAgriculteur" refer="cleCompte">
+      <xs:selector xpath="referentiels/vergers/verger"/>
+      <xs:field xpath="@agriculteurRef"/>
+    </xs:keyref>
+    <xs:keyref name="parcelleVariete" refer="cleVariete">
+      <xs:selector xpath="referentiels/vergers/verger/parcelle"/>
+      <xs:field xpath="@varieteRef"/>
+    </xs:keyref>
+    <xs:keyref name="meteoVerger" refer="cleVerger">
+      <xs:selector xpath="donneesDynamiques/mesuresMeteo/mesureMeteo"/>
+      <xs:field xpath="@vergerRef"/>
+    </xs:keyref>
+    <xs:keyref name="maturiteVerger" refer="cleVerger">
+      <xs:selector xpath="donneesDynamiques/mesuresMaturite/mesureMaturite"/>
+      <xs:field xpath="@vergerRef"/>
+    </xs:keyref>
+    <xs:keyref name="capacitePressoir" refer="clePressoir">
+      <xs:selector xpath="donneesDynamiques/capacitesPressoir/capacitePressoir"/>
+      <xs:field xpath="@pressoirRef"/>
+    </xs:keyref>
+    <xs:keyref name="recolteVerger" refer="cleVerger">
+      <xs:selector xpath="recoltes/recolte"/>
+      <xs:field xpath="@vergerRef"/>
+    </xs:keyref>
+    <xs:keyref name="alerteVerger" refer="cleVerger">
+      <xs:selector xpath="alertes/alerte"/>
+      <xs:field xpath="@vergerRef"/>
+    </xs:keyref>
+    <xs:keyref name="alerteAuteur" refer="cleCompte">
+      <xs:selector xpath="alertes/alerte"/>
+      <xs:field xpath="@agriculteurRef"/>
+    </xs:keyref>
+    <xs:keyref name="tourneeChef" refer="cleCompte">
+      <xs:selector xpath="tournees/tournee"/>
+      <xs:field xpath="@chefEquipeRef"/>
+    </xs:keyref>
+    <xs:keyref name="etapeRecolte" refer="cleRecolte">
+      <xs:selector xpath="tournees/tournee/etape"/>
+      <xs:field xpath="@recolteRef"/>
+    </xs:keyref>
+    <xs:keyref name="affectationRessource" refer="cleRessource">
+      <xs:selector xpath="tournees/tournee/affectation"/>
+      <xs:field xpath="@ressourceRef"/>
+    </xs:keyref>
+    <xs:keyref name="livraisonTournee" refer="cleTournee">
+      <xs:selector xpath="livraisons/livraison"/>
+      <xs:field xpath="@tourneeRef"/>
+    </xs:keyref>
+    <xs:keyref name="livraisonBenne" refer="cleBenne">
+      <xs:selector xpath="livraisons/livraison"/>
+      <xs:field xpath="@benneRef"/>
+    </xs:keyref>
+    <xs:keyref name="livraisonPressoir" refer="clePressoir">
+      <xs:selector xpath="livraisons/livraison"/>
+      <xs:field xpath="@pressoirRef"/>
+    </xs:keyref>
+    <xs:keyref name="livraisonTransporteur" refer="cleCompte">
+      <xs:selector xpath="livraisons/livraison"/>
+      <xs:field xpath="@transporteurRef"/>
+    </xs:keyref>
+    <xs:keyref name="receptionLivraison" refer="cleLivraison">
+      <xs:selector xpath="receptions/reception"/>
+      <xs:field xpath="@livraisonRef"/>
+    </xs:keyref>
+    <xs:keyref name="receptionHorsPlanningBenne" refer="cleBenne">
+      <xs:selector xpath="receptions/receptionHorsPlanning"/>
+      <xs:field xpath="@benneRef"/>
+    </xs:keyref>
+    <xs:keyref name="receptionHorsPlanningPressoir" refer="clePressoir">
+      <xs:selector xpath="receptions/receptionHorsPlanning"/>
+      <xs:field xpath="@pressoirRef"/>
+    </xs:keyref>
+    <xs:keyref name="journeeRessource" refer="cleRessource">
+      <xs:selector xpath="calendrierRessources/journee"/>
+      <xs:field xpath="@ressourceRef"/>
+    </xs:keyref>
+    <xs:keyref name="incidentLivraison" refer="cleLivraison">
+      <xs:selector xpath="incidents/incident"/>
+      <xs:field xpath="@livraisonRef"/>
+    </xs:keyref>
+    <xs:keyref name="notificationDestinataire" refer="cleCompte">
+      <xs:selector xpath="notifications/notification"/>
+      <xs:field xpath="@destinataireRef"/>
+    </xs:keyref>
+    <xs:unique name="receptionUniqueParLivraison">
+      <xs:selector xpath="receptions/reception"/>
+      <xs:field xpath="@livraisonRef"/>
+    </xs:unique>
+    <xs:unique name="capaciteUniqueParJour">
+      <xs:selector xpath="donneesDynamiques/capacitesPressoir/capacitePressoir"/>
+      <xs:field xpath="@pressoirRef"/>
+      <xs:field xpath="date"/>
+    </xs:unique>
+    <xs:unique name="journeeUniqueParRessource">
+      <xs:selector xpath="calendrierRessources/journee"/>
+      <xs:field xpath="@ressourceRef"/>
+      <xs:field xpath="date"/>
+    </xs:unique>
+  </xs:element>
+
+</xs:schema>

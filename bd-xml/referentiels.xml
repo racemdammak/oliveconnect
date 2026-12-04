@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<referentiels xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="oliveconnect.xsd">
+  <ressources>
+    <benne id="RES-04">
+      <libelle>Benne B-04 (réserve)</libelle>
+      <statut>disponible</statut>
+      <capaciteKg>600</capaciteKg>
+    </benne>
+  </ressources>
+</referentiels>

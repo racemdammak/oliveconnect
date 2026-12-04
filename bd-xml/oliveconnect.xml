@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oliveConnect xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="oliveconnect.xsd">
+  <comptes>
+    <compte id="AG-01">
+      <nom>Amel Ben Salem</nom>
+      <profil>agriculteur</profil>
+    </compte>
+    <compte id="AG-02">
+      <nom>Hatem Trabelsi</nom>
+      <profil>agriculteur</profil>
+    </compte>
+    <compte id="CE-01">
+      <nom>Sami Ben Youssef</nom>
+      <profil>chef_equipe</profil>
+    </compte>
+    <compte id="CE-02">
+      <nom>Rim Masmoudi</nom>
+      <profil>chef_equipe</profil>
+    </compte>
+    <compte id="TR-01">
+      <nom>Mehdi Karray</nom>
+      <profil>transporteur</profil>
+    </compte>
+  </comptes>
+  <referentiels>
+    <varietes>
+      <variete id="VAR-01">
+        <nom>Chemlali de Sfax</nom>
+      </variete>
+    </varietes>
+    <vergers>
+      <verger id="VER-01" agriculteurRef="AG-01">
+        <nom>Olivette Ben Salem</nom>
+        <localite>Agareb</localite>
+        <position>
+          <latitude>34.740</latitude>
+          <longitude>10.530</longitude>
+        </position>
+        <parcelle id="PAR-01" varieteRef="VAR-01">
+          <nom>Puits Nord</nom>
+          <superficieHa>2.4</superficieHa>
+        </parcelle>
+      </verger>
+      <verger id="VER-02" agriculteurRef="AG-02">
+        <nom>Olivette Trabelsi</nom>
+        <localite>Menzel Chaker</localite>
+        <position>
+          <latitude>34.970</latitude>
+          <longitude>10.372</longitude>
+        </position>
+        <parcelle id="PAR-02" varieteRef="VAR-01">
+          <nom>Citerne Est</nom>
+          <superficieHa>1.6</superficieHa>
+        </parcelle>
+      </verger>
+    </vergers>
+    <ressources>
+      <ouvrier id="RES-01">
+        <libelle>Mourad Gharbi</libelle>
+        <statut>disponible</statut>
+      </ouvrier>
+      <tracteur id="RES-02">
+        <libelle>Tracteur T-01</libelle>
+        <statut>disponible</statut>
+        <immatriculation>TRAC-SFX-01</immatriculation>
+      </tracteur>
+      <benne id="RES-03">
+        <libelle>Benne B-01</libelle>
+        <statut>disponible</statut>
+        <capaciteKg>1000</capaciteKg>
+      </benne>
+      <benne id="RES-05">
+        <libelle>Benne B-02</libelle>
+        <statut>disponible</statut>
+        <capaciteKg>600</capaciteKg>
+      </benne>
+      <benne id="RES-06">
+        <libelle>Benne B-03</libelle>
+        <statut>disponible</statut>
+        <capaciteKg>500</capaciteKg>
+      </benne>
+    </ressources>
+    <pressoirs>
+      <pressoir id="PRE-01">
+        <nom>Huilerie El Olfa</nom>
+        <localite>Agareb</localite>
+      </pressoir>
+    </pressoirs>
+  </referentiels>
+  <donneesDynamiques>
+    <mesuresMaturite>
+      <mesureMaturite id="MAT-01" vergerRef="VER-02" parcelleRef="PAR-02">
+        <horodatage>2026-11-21T06:45:00+01:00</horodatage>
+        <maturitePct>91</maturitePct>
+        <methodeObservation>91 olives sur 100 au stade repère de coloration, échantillon prélevé sur 10 arbres.</methodeObservation>
+      </mesureMaturite>
+    </mesuresMaturite>
+  </donneesDynamiques>
+  <recoltes>
+    <recolte id="REC-01" vergerRef="VER-01">
+      <type>planifiee</type>
+      <statut>terminee</statut>
+      <dateDeclaration>2026-11-19T09:00:00+01:00</dateDeclaration>
+      <dateSouhaitee>2026-11-21</dateSouhaitee>
+      <quantiteEstimeeKg>800</quantiteEstimeeKg>
+    </recolte>
+    <recolte id="REC-02" vergerRef="VER-02">
+      <type>urgente</type>
+      <statut>terminee</statut>
+      <dateDeclaration>2026-11-21T07:10:00+01:00</dateDeclaration>
+      <dateSouhaitee>2026-11-21</dateSouhaitee>
+      <quantiteEstimeeKg>300</quantiteEstimeeKg>
+    </recolte>
+  </recoltes>
+  <alertes>
+    <alerte id="ALT-01" vergerRef="VER-02" agriculteurRef="AG-02" recolteRef="REC-02">
+      <type>maturite_optimale</type>
+      <statut>traitee</statut>
+      <horodatage>2026-11-21T07:00:00+01:00</horodatage>
+      <position>
+        <latitude>34.971</latitude>
+        <longitude>10.373</longitude>
+      </position>
+      <description>Le relevé de coloration sur Citerne Est atteint le seuil de collecte convenu avec l’exploitation.</description>
+      <decision>Collecte avancée au matin pour regrouper le passage à l’huilerie.</decision>
+    </alerte>
+  </alertes>
+  <tournees>
+    <tournee id="TOU-01" chefEquipeRef="CE-01">
+      <date>2026-11-21</date>
+      <statut>terminee</statut>
+      <etape recolteRef="REC-01">
+        <statut>terminee</statut>
+        <avancementPct>100</avancementPct>
+        <quantiteRecolteeKg>780</quantiteRecolteeKg>
+      </etape>
+      <affectation ressourceRef="RES-01"/>
+      <affectation ressourceRef="RES-02"/>
+      <affectation ressourceRef="RES-03"/>
+    </tournee>
+    <tournee id="TOU-02" chefEquipeRef="CE-02">
+      <date>2026-11-21</date>
+      <statut>terminee</statut>
+      <etape recolteRef="REC-02">
+        <statut>terminee</statut>
+        <avancementPct>100</avancementPct>
+        <quantiteRecolteeKg>280</quantiteRecolteeKg>
+      </etape>
+      <affectation ressourceRef="RES-06"/>
+    </tournee>
+  </tournees>
+  <livraisons>
+    <livraison id="LIV-01" tourneeRef="TOU-01" benneRef="RES-03"
+        pressoirRef="PRE-01" transporteurRef="TR-01">
+      <statut>livree</statut>
+      <heureArriveePrevue>2026-11-21T12:00:00+01:00</heureArriveePrevue>
+      <chargementLot lotRef="LOT-01">
+        <poidsAnnonceKg>500</poidsAnnonceKg>
+      </chargementLot>
+    </livraison>
+    <livraison id="LIV-02" tourneeRef="TOU-02" benneRef="RES-06"
+        pressoirRef="PRE-01" transporteurRef="TR-01">
+      <statut>livree</statut>
+      <heureArriveePrevue>2026-11-21T13:00:00+01:00</heureArriveePrevue>
+      <chargementLot lotRef="LOT-02">
+        <poidsAnnonceKg>280</poidsAnnonceKg>
+      </chargementLot>
+    </livraison>
+  </livraisons>
+  <receptions>
+    <reception id="REP-01" livraisonRef="LIV-01">
+      <heureArrivee>2026-11-21T11:50:00+01:00</heureArrivee>
+      <pesee>
+        <poidsBrutKg>665</poidsBrutKg>
+        <tareKg>180</tareKg>
+        <poidsNetKg>485</poidsNetKg>
+        <qualite>A</qualite>
+      </pesee>
+    </reception>
+    <reception id="REP-03" livraisonRef="LIV-02">
+      <heureArrivee>2026-11-21T12:55:00+01:00</heureArrivee>
+      <pesee>
+        <poidsBrutKg>425</poidsBrutKg>
+        <tareKg>145</tareKg>
+        <poidsNetKg>280</poidsNetKg>
+        <qualite>A</qualite>
+      </pesee>
+    </reception>
+    <receptionHorsPlanning id="REP-02" benneRef="RES-05" pressoirRef="PRE-01">
+      <heureArrivee>2026-11-21T13:30:00+01:00</heureArrivee>
+      <motif>Le bon de collecte manque à la réception. Le lot reste à identifier.</motif>
+    </receptionHorsPlanning>
+  </receptions>
+  <calendrierRessources>
+    <journee ressourceRef="RES-02">
+      <date>2026-11-25</date>
+      <statut>en_panne</statut>
+    </journee>
+  </calendrierRessources>
+  <lots>
+    <lot id="LOT-01" parcelleRef="PAR-01" recolteRef="REC-01" tourneeRef="TOU-01" agriculteurRef="AG-01" varieteRef="VAR-01">
+      <poidsRecolteKg>780</poidsRecolteKg>
+    </lot>
+    <lot id="LOT-02" parcelleRef="PAR-02" recolteRef="REC-02" tourneeRef="TOU-02" agriculteurRef="AG-02" varieteRef="VAR-01">
+      <poidsRecolteKg>280</poidsRecolteKg>
+    </lot>
+  </lots>
+</oliveConnect>

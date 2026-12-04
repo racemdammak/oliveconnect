@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<donneesDynamiques xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="oliveconnect.xsd">
+  <mesuresMeteo>
+    <mesureMeteo id="MET-01" vergerRef="VER-02">
+      <horodatage>2026-11-21T10:00:00+01:00</horodatage>
+      <temperatureC>17.5</temperatureC>
+      <pluieMm>0</pluieMm>
+    </mesureMeteo>
+  </mesuresMeteo>
+  <mesuresMaturite>
+    <mesureMaturite id="MAT-02" vergerRef="VER-02" parcelleRef="PAR-02">
+      <horodatage>2026-11-21T07:05:00+01:00</horodatage>
+      <maturitePct>93</maturitePct>
+      <methodeObservation>93 olives sur 100 au stade repère de coloration, second relevé sur les mêmes 10 arbres.</methodeObservation>
+    </mesureMaturite>
+  </mesuresMaturite>
+  <capacitesPressoir>
+    <capacitePressoir id="CAP-01" pressoirRef="PRE-01">
+      <date>2026-11-21</date>
+      <capaciteKg>2000</capaciteKg>
+    </capacitePressoir>
+  </capacitesPressoir>
+</donneesDynamiques>

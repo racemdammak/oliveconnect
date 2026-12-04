@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16372b">
+  <title>OliveConnect — Pilotage de la collecte</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <aside class="rail">
+    <a class="brand" href="#accueil"><span class="mark" aria-hidden="true"></span><span>OliveConnect<small>Coopérative de Sfax</small></span></a>
+    <nav aria-label="Navigation principale">
+      <a href="#accueil"><span aria-hidden="true">⊞</span> Tableau de bord</a>
+      <a href="#vergers"><span aria-hidden="true">⌾</span> Vergers</a>
+      <a href="#recoltes"><span aria-hidden="true">◒</span> Récoltes</a>
+      <a href="#tournees"><span aria-hidden="true">↝</span> Tournées</a>
+      <a href="#alertes"><span aria-hidden="true">◇</span> Alertes terrain</a>
+      <a href="#logistique"><span aria-hidden="true">▤</span> Logistique</a>
+      <a href="#pressoir"><span aria-hidden="true">◉</span> Pressoir</a>
+      <a href="#lots"><span aria-hidden="true">↔</span> Lots et traçabilité</a>
+      <a href="#xml"><span aria-hidden="true">〈〉</span> Échanges XML</a>
+    </nav>
+    <footer class="rail-foot"><span class="signal"></span> <span id="connection">Connexion à BaseX…</span></footer>
+  </aside>
+  <main id="contenu" tabindex="-1">
+    <header class="top"><span>Gestion de la collecte</span><span class="workspace"><span aria-hidden="true">OC</span> Espace de démonstration</span></header>
+    <div id="view" class="view" aria-busy="true"><p>Chargement des données…</p></div>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form id="dialog-form">
+      <header><h2 id="dialog-title"></h2><button type="button" class="close" data-close aria-label="Fermer">×</button></header>
+      <div id="fields" class="form-fields"></div>
+      <p id="form-error" role="alert"></p>
+      <footer><button type="button" class="btn quiet" data-close>Annuler</button><button id="submit" class="btn primary" type="submit">Enregistrer</button></footer>
+    </form>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>
