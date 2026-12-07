@@ -12,21 +12,37 @@
   <a class="skip" href="#contenu">Aller au contenu</a>
   <aside class="rail">
     <a class="brand" href="#accueil"><span class="mark" aria-hidden="true"></span><span>OliveConnect<small>Coopérative de Sfax</small></span></a>
-    <nav aria-label="Navigation principale">
+    <nav aria-label="Navigation principale" hidden>
       <a href="#accueil"><span aria-hidden="true">⊞</span> Tableau de bord</a>
       <a href="#vergers"><span aria-hidden="true">⌾</span> Vergers</a>
-      <a href="#recoltes"><span aria-hidden="true">◒</span> Récoltes</a>
-      <a href="#tournees"><span aria-hidden="true">↝</span> Tournées</a>
+      <a href="#recoltes"><span aria-hidden="true">◒</span><span data-nav-label>Récoltes</span></a>
+      <a href="#tournees"><span aria-hidden="true">↝</span><span data-nav-label>Tournées</span></a>
       <a href="#alertes"><span aria-hidden="true">◇</span> Alertes terrain</a>
-      <a href="#logistique"><span aria-hidden="true">▤</span> Logistique</a>
+      <a href="#logistique"><span aria-hidden="true">▤</span><span data-nav-label>Logistique</span></a>
       <a href="#pressoir"><span aria-hidden="true">◉</span> Pressoir</a>
       <a href="#lots"><span aria-hidden="true">↔</span> Lots et traçabilité</a>
-      <a href="#xml"><span aria-hidden="true">〈〉</span> Échanges XML</a>
     </nav>
-    <footer class="rail-foot"><span class="signal"></span> <span id="connection">Connexion à BaseX…</span></footer>
+    <footer class="rail-foot"><span class="signal"></span> <span id="connection">Connexion en cours…</span></footer>
   </aside>
   <main id="contenu" tabindex="-1">
-    <header class="top"><span>Gestion de la collecte</span><span class="workspace"><span aria-hidden="true">OC</span> Espace de démonstration</span></header>
+    <header class="top">
+      <span>Gestion de la collecte</span>
+      <div id="session" class="actions" hidden>
+        <span id="account-name"></span>
+        <button id="logout" class="btn quiet slim" type="button">Se déconnecter</button>
+      </div>
+    </header>
+    <section id="login" class="view login" hidden>
+      <form id="login-form" class="panel">
+        <h1>Connexion à OliveConnect</h1>
+        <div class="form-fields">
+          <label>Identifiant<input name="identifiant" autocomplete="username" maxlength="64" required></label>
+          <label>Mot de passe<input name="motDePasse" type="password" autocomplete="current-password" maxlength="256" required></label>
+        </div>
+        <p id="login-error" class="danger-text" role="alert"></p>
+        <button class="btn primary" type="submit">Se connecter</button>
+      </form>
+    </section>
     <div id="view" class="view" aria-busy="true"><p>Chargement des données…</p></div>
   </main>
   <dialog id="dialog" aria-labelledby="dialog-title">

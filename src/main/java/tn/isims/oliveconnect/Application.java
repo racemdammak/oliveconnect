@@ -13,6 +13,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
+import java.util.LinkedHashMap;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -29,19 +30,34 @@ public final class Application {
     private static final String[] FLUX_EXTERNES = {"referentiels.xml", "donnees-dynamiques.xml"};
 
     private final OliveConnect app;
+    private final Acces acces;
     private final int port;
 
-    private Application(OliveConnect app, int port) {
+    private Application(OliveConnect app, Acces acces, int port) {
         this.app = app;
+        this.acces = acces;
         this.port = port;
     }
 
     public static void main(String[] args) throws Exception {
         Path dossier = Files.isDirectory(Path.of("application")) ? Path.of("application") : Path.of(".");
-        Path home = args.length == 1 && args[0].equals("--demo")
-                ? dossier.resolve(".local-demo")
-                : Path.of(System.getenv().getOrDefault("OLIVECONNECT_DATA", dossier.resolve(".local").toString()));
-        home = home.toAbsolutePath();
+        boolean demo = args.length == 1 && args[0].equals("--demo");
+        boolean configurer = args.length == 2 && args[0].equals("--configurer-acces");
+        if (args.length > 0 && !demo && !configurer) throw new IllegalArgumentException("Option de démarrage inconnue.");
+        Path home = Path.of(System.getenv().getOrDefault("OLIVECONNECT_DATA",
+                dossier.resolve(demo ? ".local-demo" : ".local").toString())).toAbsolutePath();
+        var acces = new Acces(home, demo);
+        if (configurer) {
+            try (var app = new OliveConnect(home)) {
+                String id = args[1];
+                if (!id.matches("[A-Za-z0-9_-]{1,64}") || app.compte(id) == null) {
+                    throw new IllegalArgumentException("Identifiant de compte inconnu.");
+                }
+                acces.configurer(id);
+                System.out.println("Accès configuré pour " + id + ".");
+            }
+            return;
+        }
         Path flux = Files.createDirectories(home.resolve("flux"));
         int port = Integer.parseInt(System.getenv().getOrDefault("OLIVECONNECT_PORT", "5000"));
         var server = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 0);
@@ -52,7 +68,7 @@ public final class Application {
             server.stop(0);
             throw error;
         }
-        var application = new Application(app, server.getAddress().getPort());
+        var application = new Application(app, acces, server.getAddress().getPort());
         var imports = Executors.newSingleThreadScheduledExecutor();
         server.createContext("/", application::requete);
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
@@ -62,6 +78,13 @@ public final class Application {
         }));
         application.importerFlux(flux);
         imports.scheduleWithFixedDelay(() -> application.importerFlux(flux), 60, 60, TimeUnit.SECONDS);
+        if (demo) {
+            System.out.println("Accès de démonstration, valables pour ce lancement :");
+            System.out.println(Acces.ADMIN + " : " + acces.preparerDemo(Acces.ADMIN));
+            for (var compte : app.comptes()) {
+                System.out.println(compte.id() + " : " + acces.preparerDemo(compte.id()));
+            }
+        }
         server.start();
         System.out.println("OliveConnect est disponible sur http://127.0.0.1:" + application.port);
     }
@@ -97,6 +120,8 @@ public final class Application {
                         erreur(exchange, 405, "Méthode non prise en charge.");
                     }
                 }
+            } catch (Droits.Refus error) {
+                erreur(exchange, 403, error.getMessage());
             } catch (JsonProcessingException error) {
                 erreur(exchange, 422, "Le formulaire JSON est invalide.");
             } catch (IllegalArgumentException error) {
@@ -117,9 +142,16 @@ public final class Application {
             envoyer(exchange, 200, TYPES_STATIQUES.get(path), Xml.resource("/web" + fichier), null);
             return;
         }
+        var compte = exigerConnexion(exchange);
+        if (compte == null) return;
+        if (!path.equals("/api/etat") && !compte.admin()) throw new Droits.Refus();
         var params = parametres(exchange.getRequestURI().getRawQuery());
         switch (path) {
-            case "/api/etat" -> json(exchange, 200, app.etat());
+            case "/api/etat" -> {
+                var etat = new LinkedHashMap<>(app.etat(compte));
+                etat.put("utilisateur", compte);
+                json(exchange, 200, etat);
+            }
             case "/api/export" -> xml(exchange, app.exporterBase(), "oliveconnect.xml");
             case "/api/schema" -> xml(exchange, Xml.resource("/xml/oliveconnect.xsd"), "oliveconnect.xsd");
             case "/api/alerte" -> xml(exchange, app.exporterObjet("alerte", params.getOrDefault("id", "")), "alerte.xml");
@@ -139,14 +171,19 @@ public final class Application {
             return;
         }
         String action = path.substring("/api/".length());
+        boolean connexion = action.equals("connexion");
+        boolean deconnexion = action.equals("deconnexion");
         boolean importer = action.equals("import");
-        if (!importer && !OliveConnect.ACTIONS.contains(action)) {
+        if (!connexion && !deconnexion && !importer && !OliveConnect.ACTIONS.contains(action)) {
             erreur(exchange, 404, "Action introuvable.");
             return;
         }
+        var compte = connexion ? null : exigerConnexion(exchange);
+        if (!connexion && compte == null) return;
+        if (importer && !compte.admin()) throw new Droits.Refus();
         String length = exchange.getRequestHeaders().getFirst("Content-Length");
         long size = length == null ? 0 : Long.parseLong(length);
-        if (size <= 0 || size > OliveConnect.MAX_XML_BYTES) {
+        if (size <= 0 || size > (connexion ? 4096 : OliveConnect.MAX_XML_BYTES)) {
             erreur(exchange, 413, "La requête doit contenir au maximum 2 Mo.");
             return;
         }
@@ -158,13 +195,31 @@ public final class Application {
             return;
         }
         byte[] content = exchange.getRequestBody().readNBytes((int) size);
-        if (importer) {
+        if (connexion) {
+            var form = new Formulaire(JSON.readTree(content));
+            String id = form.text("identifiant");
+            var mot = form.data().path("motDePasse");
+            if (!mot.isTextual() || !acces.authentifier(id, mot.textValue()) || app.compte(id) == null) {
+                erreur(exchange, 401, "Identifiant ou mot de passe incorrect.");
+                return;
+            }
+            acces.ouvrir(exchange, id);
+        } else if (deconnexion) {
+            acces.fermer(exchange);
+        } else if (importer) {
             String filename = exchange.getRequestHeaders().getFirst("X-Filename");
             app.importer(content, filename == null ? "import.xml" : decoder(filename), false);
         } else {
-            app.modifier(action, new Formulaire(JSON.readTree(content)));
+            app.modifier(compte, action, new Formulaire(JSON.readTree(content)));
         }
         json(exchange, 200, Map.of("ok", true));
+    }
+
+    private Acces.Compte exigerConnexion(HttpExchange exchange) throws IOException {
+        String id = acces.compte(exchange);
+        var compte = id == null ? null : app.compte(id);
+        if (compte == null) erreur(exchange, 401, "Connectez-vous pour continuer.");
+        return compte;
     }
 
     private static Map<String, String> parametres(String query) {

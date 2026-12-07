@@ -137,7 +137,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   font-weight: 600;
 }
 
-.rail nav a span {
+.rail nav a span[aria-hidden] {
   display: inline-block;
   width: 21px;
   text-align: center;
@@ -189,24 +189,20 @@ main {
   font-weight: 600;
 }
 
-.workspace {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--ink);
-  font-size: 12px;
+.rail nav[hidden],.rail nav a[hidden],#session[hidden] {
+  display: none;
 }
 
-.workspace span {
-  background: #ecf1dc;
-  color: #315025;
-  border-radius: 50%;
-  width: 32px;
-  height: 32px;
-  display: grid;
-  place-items: center;
-  font-size: 11px;
-  font-weight: 800;
+.login {
+  max-width: 520px;
+}
+
+#login-form button {
+  margin-top: 18px;
+}
+
+#login-error:not(:empty) {
+  margin-top: 12px;
 }
 
 .view {
@@ -409,11 +405,6 @@ h3 {
   gap: 8px;
 }
 
-.stack {
-  display: grid;
-  gap: 9px;
-}
-
 .row {
   display: flex;
   justify-content: space-between;
@@ -557,19 +548,22 @@ tbody tr:last-child td {
   margin-top: 13px;
 }
 
-.xml-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-.xml-grid label {
+.lot-search {
   display: block;
-  margin-bottom: 9px;
+  width: min(100%, 330px);
+  margin: 6px 0 12px;
 }
 
-.xml-grid input {
-  max-width: 100%;
+#no-lot-results:empty {
+  display: none;
+}
+
+.lot-reception {
+  padding: 16px 0;
+}
+
+.lot-reception + .lot-reception {
+  border-top: 1px solid var(--line);
 }
 
 .empty {
@@ -618,11 +612,11 @@ dialog footer {
   margin-top: 17px;
 }
 
-.form-fields label,.xml-grid label {
+.form-fields label {
   font-weight: 600;
 }
 
-.form-fields label>input,.form-fields label>textarea,.form-fields label>select {
+.form-fields label>input:not([type=checkbox]),.form-fields label>textarea,.form-fields label>select {
   margin-top: 5px;
   width: 100%;
 }
@@ -653,6 +647,24 @@ fieldset {
 
 fieldset label {
   font-weight: 500;
+}
+
+fieldset label small {
+  color: var(--sub);
+}
+
+.planning-capacity {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.planning-advice {
+  color: #76520e;
+}
+
+#planning-resources:empty,#planning-conflicts:empty,#planning-advice:empty,#planning-estimate:empty {
+  display: none;
 }
 
 .form-fields [hidden] {
@@ -735,7 +747,7 @@ fieldset label {
     gap: 5px;
   }
 
-  .rail nav a span {
+  .rail nav a span[aria-hidden] {
     width: auto;
     font-size: 15px;
   }
@@ -780,7 +792,7 @@ fieldset label {
     font-size: 12px;
   }
 
-  .cards,.xml-grid {
+  .cards {
     grid-template-columns: 1fr;
   }
 

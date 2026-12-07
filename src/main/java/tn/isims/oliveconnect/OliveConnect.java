@@ -11,6 +11,7 @@ import tn.isims.oliveconnect.xml.RecolteType;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -40,7 +41,12 @@ final class OliveConnect implements AutoCloseable {
     }
 
     synchronized void modifier(String action, Formulaire form) throws IOException {
+        modifier(new Acces.Compte(Acces.ADMIN, "Administration", "administrateur"), action, form);
+    }
+
+    synchronized void modifier(Acces.Compte compte, String action, Formulaire form) throws IOException {
         Document document = xml.document(base.read());
+        Droits.verifier(compte, document, action, form);
         var data = readBase(document);
         switch (action) {
             case "verger" -> Metier.nouveauVerger(data, form);
@@ -99,6 +105,24 @@ final class OliveConnect implements AutoCloseable {
         var etat = Etat.lire(document);
         Tracabilite.completerEtat(readBase(document), etat);
         return etat;
+    }
+
+    synchronized Map<String, Object> etat(Acces.Compte compte) throws IOException {
+        if (compte.admin()) return etat();
+        return Etat.lire(xml.document(base.read()), compte);
+    }
+
+    synchronized List<Acces.Compte> comptes() throws IOException {
+        var document = xml.document(base.read());
+        return Xml.select(document, "/oliveConnect/comptes/compte").stream().map(e ->
+                        new Acces.Compte(e.getAttribute("id"), e.getElementsByTagName("nom").item(0).getTextContent(),
+                                e.getElementsByTagName("profil").item(0).getTextContent()))
+                .filter(c -> !c.id().equals(Acces.ADMIN) && Droits.PROFILS.contains(c.profil())).toList();
+    }
+
+    Acces.Compte compte(String id) throws IOException {
+        if (Acces.ADMIN.equals(id)) return new Acces.Compte(Acces.ADMIN, "Administration", "administrateur");
+        return comptes().stream().filter(c -> c.id().equals(id)).findFirst().orElse(null);
     }
 
     synchronized byte[] exporterObjet(String action, String id) throws IOException {
