@@ -2,8 +2,10 @@ package tn.isims.oliveconnect;
 
 import org.w3c.dom.Document;
 import tn.isims.oliveconnect.xml.AlerteType;
+import tn.isims.oliveconnect.xml.CompteType;
 import tn.isims.oliveconnect.xml.OliveConnectType;
 import tn.isims.oliveconnect.xml.PeseeType;
+import tn.isims.oliveconnect.xml.ProfilType;
 import tn.isims.oliveconnect.xml.ReceptionHorsPlanningType;
 import tn.isims.oliveconnect.xml.ReceptionType;
 import tn.isims.oliveconnect.xml.RecolteType;
@@ -23,6 +25,7 @@ final class OliveConnect implements AutoCloseable {
             "lot", "chargement-lot", "controle-ecart", "trituration");
     private static final String ALERTES = "/oliveConnect/alertes/alerte";
     private static final String RECEPTIONS = "/oliveConnect/receptions/*";
+    private static final Acces.Compte ADMIN = new Acces.Compte(Acces.ADMIN, "Administration", "administrateur");
 
     private final Xml xml;
     private final BaseXml base;
@@ -41,7 +44,7 @@ final class OliveConnect implements AutoCloseable {
     }
 
     synchronized void modifier(String action, Formulaire form) throws IOException {
-        modifier(new Acces.Compte(Acces.ADMIN, "Administration", "administrateur"), action, form);
+        modifier(ADMIN, action, form);
     }
 
     synchronized void modifier(Acces.Compte compte, String action, Formulaire form) throws IOException {
@@ -114,15 +117,66 @@ final class OliveConnect implements AutoCloseable {
 
     synchronized List<Acces.Compte> comptes() throws IOException {
         var document = xml.document(base.read());
-        return Xml.select(document, "/oliveConnect/comptes/compte").stream().map(e ->
+        return Xml.select(document, "/oliveConnect/comptes/compte").stream()
+                .filter(e -> !Set.of("true", "1").contains(e.getAttribute("desactive").strip())).map(e ->
                         new Acces.Compte(e.getAttribute("id"), e.getElementsByTagName("nom").item(0).getTextContent(),
                                 e.getElementsByTagName("profil").item(0).getTextContent()))
-                .filter(c -> !c.id().equals(Acces.ADMIN) && Droits.PROFILS.contains(c.profil())).toList();
+                .filter(c -> !c.id().equalsIgnoreCase(Acces.ADMIN) && Droits.PROFILS.contains(c.profil())).toList();
     }
 
     Acces.Compte compte(String id) throws IOException {
-        if (Acces.ADMIN.equals(id)) return new Acces.Compte(Acces.ADMIN, "Administration", "administrateur");
+        if (Acces.ADMIN.equals(id)) return ADMIN;
         return comptes().stream().filter(c -> c.id().equals(id)).findFirst().orElse(null);
+    }
+
+    synchronized void gererCompte(Acces.Compte administrateur, Formulaire form, Acces acces) throws IOException {
+        var acteur = compte(administrateur.id());
+        if (acteur == null || !acteur.admin()) throw new Droits.Refus();
+
+        String id = form.text("id");
+        if (!id.matches("[A-Za-z_][A-Za-z0-9_-]{0,63}")
+                || id.matches("(?i)CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9]")) {
+            throw new IllegalArgumentException("Identifiant invalide. Utilisez une lettre ou un tiret bas au début, puis des lettres, chiffres, tirets ou tirets bas (64 caractères maximum).");
+        }
+        if (Acces.ADMIN.equalsIgnoreCase(id)) {
+            throw new IllegalArgumentException("Le compte administrateur intégré est protégé.");
+        }
+
+        var data = readBase(xml.document(base.read()));
+        var comptes = data.getComptes().getCompte();
+        switch (form.choice("operation", Set.of("creer", "modifier", "mot-de-passe"))) {
+            case "creer" -> {
+                if (comptes.stream().anyMatch(c -> c.getId().equalsIgnoreCase(id))) {
+                    throw new IllegalArgumentException("Cet identifiant est déjà utilisé.");
+                }
+                var nouveau = new CompteType();
+                nouveau.setId(id);
+                nouveau.setNom(form.text("nom"));
+                nouveau.setProfil(ProfilType.fromValue(form.choice("profil", Droits.PROFILS)));
+                comptes.add(nouveau);
+                byte[] contenu = xml.write(Xml.FACTORY.createOliveConnect(data));
+                acces.definirMotDePasse(id, form);
+                base.write(contenu);
+            }
+            case "modifier" -> {
+                var cible = Metier.find(comptes, CompteType::getId, id);
+                var profil = ProfilType.fromValue(form.choice("profil", Droits.PROFILS));
+                boolean desactive = form.choice("statut", Set.of("actif", "desactive")).equals("desactive");
+                if (id.equals(acteur.id()) && (desactive || profil != ProfilType.ADMINISTRATEUR)) {
+                    throw new IllegalArgumentException("Vous ne pouvez pas retirer votre propre accès administrateur.");
+                }
+                boolean droitsModifies = cible.getProfil() != profil || cible.isDesactive() != desactive;
+                cible.setNom(form.text("nom"));
+                cible.setProfil(profil);
+                cible.setDesactive(desactive ? Boolean.TRUE : null);
+                save(data);
+                if (droitsModifies) acces.revoquerSessions(id);
+            }
+            case "mot-de-passe" -> {
+                Metier.find(comptes, CompteType::getId, id);
+                acces.definirMotDePasse(id, form);
+            }
+        }
     }
 
     synchronized byte[] exporterObjet(String action, String id) throws IOException {

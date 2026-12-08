@@ -22,11 +22,42 @@
       <nom>Mehdi Karray</nom>
       <profil>transporteur</profil>
     </compte>
+    <compte id="AG-03">
+      <nom>Nadia Krichen</nom>
+      <profil>agriculteur</profil>
+    </compte>
+    <compte id="AG-04" desactive="true">
+      <nom>Fares Jebali</nom>
+      <profil>agriculteur</profil>
+    </compte>
+    <compte id="AG-05">
+      <nom>Salma Rekik</nom>
+      <profil>agriculteur</profil>
+    </compte>
+    <compte id="CE-03">
+      <nom>Hichem Mnif</nom>
+      <profil>chef_equipe</profil>
+    </compte>
+    <compte id="TR-03">
+      <nom>Inès Gharbi</nom>
+      <profil>transporteur</profil>
+    </compte>
+    <compte id="TR-04">
+      <nom>Youssef Dammak</nom>
+      <profil>transporteur</profil>
+    </compte>
+    <compte id="AD-01">
+      <nom>Leïla Elloumi</nom>
+      <profil>administrateur</profil>
+    </compte>
   </comptes>
   <referentiels>
     <varietes>
       <variete id="VAR-01">
         <nom>Chemlali de Sfax</nom>
+      </variete>
+      <variete id="VAR-02">
+        <nom>Chetoui</nom>
       </variete>
     </varietes>
     <vergers>
@@ -52,6 +83,34 @@
         <parcelle id="PAR-02" varieteRef="VAR-01">
           <nom>Citerne Est</nom>
           <superficieHa>1.6</superficieHa>
+        </parcelle>
+      </verger>
+      <verger id="VER-03" agriculteurRef="AG-03">
+        <nom>Olivette Krichen</nom>
+        <localite>Bir Ali Ben Khalifa</localite>
+        <position>
+          <latitude>34.730</latitude>
+          <longitude>10.085</longitude>
+        </position>
+        <parcelle id="PAR-03" varieteRef="VAR-01">
+          <nom>Rangées du sud</nom>
+          <superficieHa>3.2</superficieHa>
+        </parcelle>
+        <parcelle id="PAR-04" varieteRef="VAR-02">
+          <nom>Parcelle de la colline</nom>
+          <superficieHa>1.4</superficieHa>
+        </parcelle>
+      </verger>
+      <verger id="VER-04" agriculteurRef="AG-04">
+        <nom>Olivette Jebali</nom>
+        <localite>Jebiniana</localite>
+        <position>
+          <latitude>35.035</latitude>
+          <longitude>10.908</longitude>
+        </position>
+        <parcelle id="PAR-05" varieteRef="VAR-01">
+          <nom>Les terrasses</nom>
+          <superficieHa>2.8</superficieHa>
         </parcelle>
       </verger>
     </vergers>
@@ -80,22 +139,67 @@
         <statut>disponible</statut>
         <capaciteKg>500</capaciteKg>
       </benne>
+      <ouvrier id="RES-07">
+        <libelle>Aymen Bouaziz</libelle>
+        <statut>disponible</statut>
+      </ouvrier>
+      <benne id="RES-08">
+        <libelle>Benne B-04</libelle>
+        <statut>disponible</statut>
+        <capaciteKg>750</capaciteKg>
+      </benne>
+      <benne id="RES-09">
+        <libelle>Benne B-05</libelle>
+        <statut>disponible</statut>
+        <capaciteKg>650</capaciteKg>
+      </benne>
+      <benne id="RES-10">
+        <libelle>Benne B-06</libelle>
+        <statut>disponible</statut>
+        <capaciteKg>500</capaciteKg>
+      </benne>
     </ressources>
     <pressoirs>
       <pressoir id="PRE-01">
         <nom>Huilerie El Olfa</nom>
         <localite>Agareb</localite>
       </pressoir>
+      <pressoir id="PRE-02">
+        <nom>Huilerie des Terrasses</nom>
+        <localite>Bir Ali Ben Khalifa</localite>
+      </pressoir>
     </pressoirs>
   </referentiels>
   <donneesDynamiques>
+    <mesuresMeteo>
+      <mesureMeteo id="MET-02" vergerRef="VER-03">
+        <horodatage>2026-12-08T07:00:00+01:00</horodatage>
+        <temperatureC>14.5</temperatureC>
+        <pluieMm>18</pluieMm>
+      </mesureMeteo>
+    </mesuresMeteo>
     <mesuresMaturite>
       <mesureMaturite id="MAT-01" vergerRef="VER-02" parcelleRef="PAR-02">
         <horodatage>2026-11-21T06:45:00+01:00</horodatage>
         <maturitePct>91</maturitePct>
         <methodeObservation>91 olives sur 100 au stade repère de coloration, échantillon prélevé sur 10 arbres.</methodeObservation>
       </mesureMaturite>
+      <mesureMaturite id="MAT-03" vergerRef="VER-03" parcelleRef="PAR-04">
+        <horodatage>2026-12-08T07:30:00+01:00</horodatage>
+        <maturitePct>86</maturitePct>
+        <methodeObservation>Contrôle de coloration sur 100 olives de Chetoui.</methodeObservation>
+      </mesureMaturite>
     </mesuresMaturite>
+    <capacitesPressoir>
+      <capacitePressoir id="CAP-02" pressoirRef="PRE-01">
+        <date>2026-12-10</date>
+        <capaciteKg>0</capaciteKg>
+      </capacitePressoir>
+      <capacitePressoir id="CAP-03" pressoirRef="PRE-02">
+        <date>2026-12-10</date>
+        <capaciteKg>1200</capaciteKg>
+      </capacitePressoir>
+    </capacitesPressoir>
   </donneesDynamiques>
   <recoltes>
     <recolte id="REC-01" vergerRef="VER-01">
@@ -112,6 +216,56 @@
       <dateSouhaitee>2026-11-21</dateSouhaitee>
       <quantiteEstimeeKg>300</quantiteEstimeeKg>
     </recolte>
+    <recolte id="REC-03" vergerRef="VER-03">
+      <type>urgente</type>
+      <statut>urgente</statut>
+      <dateDeclaration>2026-12-08T08:15:00+01:00</dateDeclaration>
+      <dateSouhaitee>2026-12-08</dateSouhaitee>
+      <quantiteEstimeeKg>450</quantiteEstimeeKg>
+    </recolte>
+    <recolte id="REC-04" vergerRef="VER-03">
+      <type>planifiee</type>
+      <statut>planifiee</statut>
+      <dateDeclaration>2026-12-07T10:00:00+01:00</dateDeclaration>
+      <dateSouhaitee>2026-12-15</dateSouhaitee>
+      <quantiteEstimeeKg>680</quantiteEstimeeKg>
+    </recolte>
+    <recolte id="REC-05" vergerRef="VER-04">
+      <type>planifiee</type>
+      <statut>refusee</statut>
+      <dateDeclaration>2026-12-02T10:30:00+01:00</dateDeclaration>
+      <dateSouhaitee>2026-12-05</dateSouhaitee>
+      <quantiteEstimeeKg>220</quantiteEstimeeKg>
+      <motifRefus>Demande en double transmise après confirmation de la collecte.</motifRefus>
+    </recolte>
+    <recolte id="REC-06" vergerRef="VER-03">
+      <type>planifiee</type>
+      <statut>annulee</statut>
+      <dateDeclaration>2026-12-04T11:00:00+01:00</dateDeclaration>
+      <dateSouhaitee>2026-12-07</dateSouhaitee>
+      <quantiteEstimeeKg>310</quantiteEstimeeKg>
+    </recolte>
+    <recolte id="REC-07" vergerRef="VER-03">
+      <type>planifiee</type>
+      <statut>en_cours</statut>
+      <dateDeclaration>2026-12-03T09:00:00+01:00</dateDeclaration>
+      <dateSouhaitee>2026-12-08</dateSouhaitee>
+      <quantiteEstimeeKg>550</quantiteEstimeeKg>
+    </recolte>
+    <recolte id="REC-08" vergerRef="VER-03">
+      <type>planifiee</type>
+      <statut>terminee</statut>
+      <dateDeclaration>2026-11-27T10:00:00+01:00</dateDeclaration>
+      <dateSouhaitee>2026-12-02</dateSouhaitee>
+      <quantiteEstimeeKg>520</quantiteEstimeeKg>
+    </recolte>
+    <recolte id="REC-09" vergerRef="VER-04">
+      <type>planifiee</type>
+      <statut>terminee</statut>
+      <dateDeclaration>2026-11-28T09:30:00+01:00</dateDeclaration>
+      <dateSouhaitee>2026-12-02</dateSouhaitee>
+      <quantiteEstimeeKg>470</quantiteEstimeeKg>
+    </recolte>
   </recoltes>
   <alertes>
     <alerte id="ALT-01" vergerRef="VER-02" agriculteurRef="AG-02" recolteRef="REC-02">
@@ -124,6 +278,37 @@
       </position>
       <description>Le relevé de coloration sur Citerne Est atteint le seuil de collecte convenu avec l’exploitation.</description>
       <decision>Collecte avancée au matin pour regrouper le passage à l’huilerie.</decision>
+    </alerte>
+    <alerte id="ALT-02" vergerRef="VER-03" agriculteurRef="AG-03">
+      <type>pluie</type>
+      <statut>nouvelle</statut>
+      <horodatage>2026-12-08T07:45:00+01:00</horodatage>
+      <position>
+        <latitude>34.731</latitude>
+        <longitude>10.086</longitude>
+      </position>
+      <description>Chemin principal boueux après les pluies. Accès possible par la piste sud.</description>
+    </alerte>
+    <alerte id="ALT-03" vergerRef="VER-03" agriculteurRef="AG-03" recolteRef="REC-03">
+      <type>ravageurs</type>
+      <statut>en_cours</statut>
+      <horodatage>2026-12-08T08:10:00+01:00</horodatage>
+      <position>
+        <latitude>34.732</latitude>
+        <longitude>10.087</longitude>
+      </position>
+      <description>Des olives abîmées ont été repérées sur la parcelle de la colline. Inspection en cours.</description>
+    </alerte>
+    <alerte id="ALT-04" vergerRef="VER-04" agriculteurRef="AG-04">
+      <type>autre</type>
+      <statut>rejetee</statut>
+      <horodatage>2026-12-04T08:40:00+01:00</horodatage>
+      <position>
+        <latitude>35.035</latitude>
+        <longitude>10.908</longitude>
+      </position>
+      <description>Signalement d’un chemin fermé à l’entrée des terrasses.</description>
+      <decision>Le chef d’équipe a vérifié que le chemin est ouvert.</decision>
     </alerte>
   </alertes>
   <tournees>
@@ -149,6 +334,45 @@
       </etape>
       <affectation ressourceRef="RES-06"/>
     </tournee>
+    <tournee id="TOU-03" chefEquipeRef="CE-03">
+      <date>2026-12-08</date>
+      <statut>en_cours</statut>
+      <etape recolteRef="REC-07">
+        <statut>en_cours</statut>
+        <avancementPct>60</avancementPct>
+        <quantiteRecolteeKg>330</quantiteRecolteeKg>
+      </etape>
+      <affectation ressourceRef="RES-07"/>
+      <affectation ressourceRef="RES-08"/>
+    </tournee>
+    <tournee id="TOU-04" chefEquipeRef="CE-03">
+      <date>2026-12-02</date>
+      <statut>terminee</statut>
+      <etape recolteRef="REC-08">
+        <statut>terminee</statut>
+        <avancementPct>100</avancementPct>
+        <quantiteRecolteeKg>500</quantiteRecolteeKg>
+      </etape>
+      <etape recolteRef="REC-09">
+        <statut>terminee</statut>
+        <avancementPct>100</avancementPct>
+        <quantiteRecolteeKg>460</quantiteRecolteeKg>
+      </etape>
+      <affectation ressourceRef="RES-08"/>
+      <affectation ressourceRef="RES-09"/>
+      <affectation ressourceRef="RES-10"/>
+    </tournee>
+    <tournee id="TOU-05" chefEquipeRef="CE-03">
+      <date>2026-12-15</date>
+      <statut>planifiee</statut>
+      <etape recolteRef="REC-04">
+        <statut>a_faire</statut>
+        <avancementPct>0</avancementPct>
+        <quantiteRecolteeKg>0</quantiteRecolteeKg>
+      </etape>
+      <affectation ressourceRef="RES-07"/>
+      <affectation ressourceRef="RES-08"/>
+    </tournee>
   </tournees>
   <livraisons>
     <livraison id="LIV-01" tourneeRef="TOU-01" benneRef="RES-03"
@@ -165,6 +389,36 @@
       <heureArriveePrevue>2026-11-21T13:00:00+01:00</heureArriveePrevue>
       <chargementLot lotRef="LOT-02">
         <poidsAnnonceKg>280</poidsAnnonceKg>
+      </chargementLot>
+    </livraison>
+    <livraison id="LIV-03" tourneeRef="TOU-03" benneRef="RES-08"
+        pressoirRef="PRE-02" transporteurRef="TR-03">
+      <statut>retardee</statut>
+      <heureArriveePrevue>2026-12-08T15:30:00+01:00</heureArriveePrevue>
+      <motifRetard>Déviation pour rejoindre l’huilerie par la piste sud.</motifRetard>
+    </livraison>
+    <livraison id="LIV-04" tourneeRef="TOU-04" benneRef="RES-08"
+        pressoirRef="PRE-02" transporteurRef="TR-03">
+      <statut>livree</statut>
+      <heureArriveePrevue>2026-12-02T12:00:00+01:00</heureArriveePrevue>
+      <chargementLot lotRef="LOT-03">
+        <poidsAnnonceKg>400</poidsAnnonceKg>
+      </chargementLot>
+    </livraison>
+    <livraison id="LIV-05" tourneeRef="TOU-04" benneRef="RES-09"
+        pressoirRef="PRE-02" transporteurRef="TR-03">
+      <statut>livree</statut>
+      <heureArriveePrevue>2026-12-02T12:45:00+01:00</heureArriveePrevue>
+      <chargementLot lotRef="LOT-04">
+        <poidsAnnonceKg>320</poidsAnnonceKg>
+      </chargementLot>
+    </livraison>
+    <livraison id="LIV-06" tourneeRef="TOU-04" benneRef="RES-10"
+        pressoirRef="PRE-02" transporteurRef="TR-03">
+      <statut>livree</statut>
+      <heureArriveePrevue>2026-12-02T13:15:00+01:00</heureArriveePrevue>
+      <chargementLot lotRef="LOT-04">
+        <poidsAnnonceKg>140</poidsAnnonceKg>
       </chargementLot>
     </livraison>
   </livraisons>
@@ -187,15 +441,62 @@
         <qualite>A</qualite>
       </pesee>
     </reception>
+    <reception id="REP-04" livraisonRef="LIV-04">
+      <heureArrivee>2026-12-02T11:55:00+01:00</heureArrivee>
+      <pesee>
+        <poidsBrutKg>560</poidsBrutKg>
+        <tareKg>150</tareKg>
+        <poidsNetKg>410</poidsNetKg>
+        <qualite>B</qualite>
+      </pesee>
+      <controleEcart>
+        <decision>accepte</decision>
+        <motif>Seconde pesée avec tare contrôlée. Le responsable a validé les 410 kg.</motif>
+        <horodatage>2026-12-02T12:10:00+01:00</horodatage>
+      </controleEcart>
+    </reception>
+    <reception id="REP-05" livraisonRef="LIV-05">
+      <heureArrivee>2026-12-02T12:50:00+01:00</heureArrivee>
+      <pesee>
+        <poidsBrutKg>390</poidsBrutKg>
+        <tareKg>145</tareKg>
+        <poidsNetKg>245</poidsNetKg>
+        <qualite>C</qualite>
+      </pesee>
+      <controleEcart>
+        <decision>refuse</decision>
+        <motif>Le bon ne justifie pas les 75 kg manquants. La réception reste bloquée pour la trituration.</motif>
+        <horodatage>2026-12-02T13:05:00+01:00</horodatage>
+      </controleEcart>
+    </reception>
+    <reception id="REP-06" livraisonRef="LIV-06">
+      <heureArrivee>2026-12-02T13:20:00+01:00</heureArrivee>
+      <reserve>Réception enregistrée. La pesée reste à saisir.</reserve>
+    </reception>
     <receptionHorsPlanning id="REP-02" benneRef="RES-05" pressoirRef="PRE-01">
       <heureArrivee>2026-11-21T13:30:00+01:00</heureArrivee>
       <motif>Le bon de collecte manque à la réception. Le lot reste à identifier.</motif>
     </receptionHorsPlanning>
   </receptions>
+  <incidents>
+    <incident id="INC-01" livraisonRef="LIV-03">
+      <type>retard</type>
+      <horodatage>2026-12-08T14:35:00+01:00</horodatage>
+      <position>
+        <latitude>34.728</latitude>
+        <longitude>10.090</longitude>
+      </position>
+      <description>La piste principale est impraticable. Le transporteur emprunte la déviation.</description>
+    </incident>
+  </incidents>
   <calendrierRessources>
     <journee ressourceRef="RES-02">
       <date>2026-11-25</date>
       <statut>en_panne</statut>
+    </journee>
+    <journee ressourceRef="RES-09">
+      <date>2026-12-10</date>
+      <statut>indisponible</statut>
     </journee>
   </calendrierRessources>
   <lots>
@@ -204,6 +505,12 @@
     </lot>
     <lot id="LOT-02" parcelleRef="PAR-02" recolteRef="REC-02" tourneeRef="TOU-02" agriculteurRef="AG-02" varieteRef="VAR-01">
       <poidsRecolteKg>280</poidsRecolteKg>
+    </lot>
+    <lot id="LOT-03" parcelleRef="PAR-04" recolteRef="REC-08" tourneeRef="TOU-04" agriculteurRef="AG-03" varieteRef="VAR-02">
+      <poidsRecolteKg>500</poidsRecolteKg>
+    </lot>
+    <lot id="LOT-04" parcelleRef="PAR-05" recolteRef="REC-09" tourneeRef="TOU-04" agriculteurRef="AG-04" varieteRef="VAR-01">
+      <poidsRecolteKg>460</poidsRecolteKg>
     </lot>
   </lots>
 </oliveConnect>

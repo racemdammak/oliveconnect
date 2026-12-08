@@ -31,7 +31,16 @@ Inclure `.mvn`, `bd-xml`, `src`, `static`, `pom.xml`, `mvnw` et `mvnw.cmd` dans 
 
 ## Campagne de démonstration
 
-Le mode démo utilise `.local-demo/data` et se souvient des saisies au prochain lancement. Se connecter en tant qu’`admin` pour ce scénario. Les noms des personnes, des exploitations et de l’huilerie sont fictifs. Les lieux situent le scénario dans la région de Sfax.
+La commande `java -jar target/oliveconnect.jar --demo` charge la campagne enrichie. Sa base se trouve dans `.local-demo/campagne-enrichie/data` et conserve les saisies au redémarrage. Les anciennes saisies de démonstration restent dans `.local-demo/data`.
+
+Se connecter en tant qu’`admin` pour ce scénario. Les noms des personnes, des exploitations et de l’huilerie sont fictifs. Les lieux situent le scénario dans la région de Sfax.
+
+| Rubrique | Cas à essayer |
+| --- | --- |
+| Comptes et accès | `AD-01` est un second administrateur. `AG-04` est désactivé et son historique reste visible. Pour tester sa connexion, réactiver son accès et lui définir un mot de passe. `AG-05` et `TR-04` sont actifs et sans dossier affecté. |
+| Récoltes et alertes | `REC-03` est urgente, `REC-05` est refusée et `REC-06` est annulée. Les alertes `ALT-02` à `ALT-04` sont respectivement nouvelle, en cours et rejetée. |
+| Tournées et logistique | Se connecter en tant que `CE-03` pour suivre une tournée à 60 % et une tournée planifiée. Avec `TR-03`, ouvrir `LIV-03` pour retrouver une livraison retardée et son incident. |
+| Pressoir et traçabilité | À l’Huilerie des Terrasses, `REP-04` a un écart accepté de +10 kg, `REP-05` a un écart refusé de −75 kg et `REP-06` attend sa pesée. |
 
 1. Ouvrir **Lots et traçabilité**. La réception `REP-01` est pesée à 485 kg pour 500 kg annoncés. La réception `REP-03` est conforme avec 280 kg.
 2. Cliquer sur **Traiter l’écart** pour `REP-01`. Accepter le poids pesé et saisir, par exemple, « Tare vérifiée et poids confirmé au second passage ». Une réception avec un écart en attente ou refusé est bloquée pour la trituration.
@@ -58,7 +67,7 @@ Avec l’application lancée, copier les fichiers depuis le dossier qui contient
 Copy-Item bd-xml/referentiels.xml, bd-xml/donnees-dynamiques.xml .local/flux/
 ```
 
-Pour la démo, utiliser `.local-demo/flux`. Avec `OLIVECONNECT_DATA`, utiliser le sous-dossier `flux` du répertoire choisi. L’application lit les deux fichiers au démarrage, puis toutes les minutes. Un flux automatique inchangé ne crée pas de nouvelle entrée dans le journal, même après redémarrage. Un import invalide laisse la base intacte et un diagnostic est consigné côté serveur. L’import à la demande passe par `POST /api/import` avec un fichier XML en corps de requête.
+Pour la démo, utiliser `.local-demo/campagne-enrichie/flux`. Avec `OLIVECONNECT_DATA`, utiliser le sous-dossier `flux` du répertoire choisi. L’application lit les deux fichiers au démarrage, puis toutes les minutes. Un flux automatique inchangé ne crée pas de nouvelle entrée dans le journal, même après redémarrage. Un import invalide laisse la base intacte et un diagnostic est consigné côté serveur. L’import à la demande passe par `POST /api/import` avec un fichier XML en corps de requête.
 
 ## Vérification
 

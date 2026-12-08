@@ -23,8 +23,14 @@
     ouvrier:"Ouvrier", tracteur:"Tracteur", benne:"Benne", materiel:"Matériel",
     panne:"Panne", retard:"Retard", benne_endommagee:"Benne endommagée",
     origine_a_verifier:"Origine à vérifier", ecart_a_traiter:"Écart à traiter",
-    poids_conforme:"Poids conforme", ecart_accepte:"Écart accepté", ecart_refuse:"Écart refusé"
+    poids_conforme:"Poids conforme", ecart_accepte:"Écart accepté", ecart_refuse:"Écart refusé",
+    actif:"Actif", desactive:"Désactivé"
   };
+  const profils = {
+    agriculteur:"Agriculteur", chef_equipe:"Chef d’équipe",
+    transporteur:"Transporteur", administrateur:"Administrateur"
+  };
+  const statutCompte = compte => ["true","1"].includes(compte.desactive?.trim()) ? "desactive" : "actif";
   const demands = ["planifiee", "urgente"];
   const accesPersonnel = {
     agriculteur: ["recoltes","Mes récoltes"],
@@ -321,7 +327,23 @@
       panel("Étapes récoltées", table(["Verger","Date","Récolté","Affecté aux lots","Action"], etapes));
   }
 
-  const pages = {accueil:dashboard, vergers, recoltes, tournees, alertes, logistique, pressoir, lots};
+  function comptes() {
+    const lignes = [["admin", "Administration", profils.administrateur, badge("actif"), "Compte intégré protégé"]];
+    for (const compte of data.comptes) {
+      if (compte.id.toLowerCase() === "admin") continue;
+      lignes.push([
+        h(compte.id), h(compte.nom), h(profils[compte.profil] ?? compte.profil),
+        profils[compte.profil] ? badge(statutCompte(compte)) : "Profil sans accès",
+        `<div class="actions">${activate("compte-edit","Modifier",compte.id)}
+          ${activate("compte-password","Définir le mot de passe",compte.id)}</div>`
+      ]);
+    }
+    return heading("Comptes et accès", "Gérez les profils et la connexion à OliveConnect.",
+      activate("compte-new","Créer un compte")) + panel("Comptes utilisateurs",
+      table(["Identifiant","Nom","Profil","Accès","Actions"], lignes));
+  }
+
+  const pages = {accueil:dashboard, vergers, recoltes, tournees, alertes, logistique, pressoir, lots, comptes};
 
   function render(scroll = false) {
     if (!data) return;
@@ -368,6 +390,25 @@
 
   function formConfig(action, id, detail) {
     switch (action) {
+      case "compte-new":
+        return ["Créer un compte","compte",[
+          hidden("operation","creer"),fld("id","Identifiant"),fld("nom","Nom"),
+          sel("profil","Profil",Object.entries(profils)),fld("motDePasse","Mot de passe (12 caractères minimum)","password")
+        ],"Créer le compte"];
+      case "compte-edit": {
+        const compte = get("comptes",id);
+        const estSonCompte = id === data.utilisateur.id;
+        return [`Modifier le compte ${id}`,"compte",[
+          hidden("operation","modifier"),hidden("id",id),fld("nom","Nom","text",compte.nom),
+          estSonCompte ? hidden("profil",compte.profil) : sel("profil","Profil",Object.entries(profils),compte.profil),
+          estSonCompte ? hidden("statut","actif") : sel("statut","Accès",statuses(["actif","desactive"]),statutCompte(compte))
+        ]];
+      }
+      case "compte-password":
+        return [`Définir le mot de passe de ${id}`,"compte",[
+          hidden("operation","mot-de-passe"),hidden("id",id),
+          fld("motDePasse","Nouveau mot de passe (12 caractères minimum)","password")
+        ]];
       case "verger-new":
         return ["Ajouter un verger","verger",[
           fld("nom","Nom du verger"),fld("localite","Localité"),sel("agriculteur","Agriculteur",opts(accounts("agriculteur"),c=>c.nom)),
@@ -482,6 +523,8 @@
         ${f.options.map(([v,l])=>`<option value="${h(v)}" ${f.value===v?"selected":""}>${h(l)}</option>`).join("")}</select>`;
     } else if (f.kind === "textarea") {
       input = `<textarea name="${f.name}" ${accessible} ${required}>${h(f.value)}</textarea>`;
+    } else if (f.kind === "password") {
+      input = `<input type="password" name="${f.name}" autocomplete="new-password" minlength="12" maxlength="256" ${accessible} ${required}>`;
     } else {
       const type = f.kind === "decimal" ? 'text" inputmode="decimal' : f.kind;
       input = `<input type="${type}" name="${f.name}" value="${h(f.value)}" ${accessible} ${required}>`;
@@ -564,6 +607,11 @@
     document.querySelector("#dialog-title").textContent = title;
     const fieldArea = document.querySelector("#fields");
     fieldArea.innerHTML = fields.map(drawField).join("");
+    if (button.dataset.action === "compte-new") {
+      form.elements.id.maxLength = 64;
+      form.elements.id.pattern = "[A-Za-z_][A-Za-z0-9_\\-]{0,63}";
+      form.elements.id.title = "Commencez par une lettre ou un tiret bas. Utilisez ensuite des lettres, chiffres, tirets ou tirets bas.";
+    }
     if (action === "tournee") {
       form.elements.date.min = data.aujourdhui;
       fieldArea.insertAdjacentHTML("beforeend",`

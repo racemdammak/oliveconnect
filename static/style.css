@@ -459,12 +459,12 @@ h3 {
   color: #545016;
 }
 
-.badge.annulee,.badge.refusee,.badge.rejetee,.badge.ecart_refuse {
+.badge.annulee,.badge.refusee,.badge.rejetee,.badge.ecart_refuse,.badge.desactive {
   background: #f9e6e2;
   color: #7d302b;
 }
 
-.badge.terminee,.badge.livree,.badge.traitee,.badge.ecart_accepte,.badge.poids_conforme {
+.badge.terminee,.badge.livree,.badge.traitee,.badge.ecart_accepte,.badge.poids_conforme,.badge.actif {
   background: #e3f1df;
   color: #2d5832;
 }

@@ -45,7 +45,7 @@ public final class Application {
         boolean configurer = args.length == 2 && args[0].equals("--configurer-acces");
         if (args.length > 0 && !demo && !configurer) throw new IllegalArgumentException("Option de démarrage inconnue.");
         Path home = Path.of(System.getenv().getOrDefault("OLIVECONNECT_DATA",
-                dossier.resolve(demo ? ".local-demo" : ".local").toString())).toAbsolutePath();
+                dossier.resolve(demo ? ".local-demo/campagne-enrichie" : ".local").toString())).toAbsolutePath();
         var acces = new Acces(home, demo);
         if (configurer) {
             try (var app = new OliveConnect(home)) {
@@ -174,13 +174,14 @@ public final class Application {
         boolean connexion = action.equals("connexion");
         boolean deconnexion = action.equals("deconnexion");
         boolean importer = action.equals("import");
-        if (!connexion && !deconnexion && !importer && !OliveConnect.ACTIONS.contains(action)) {
+        boolean gestionCompte = action.equals("compte");
+        if (!connexion && !deconnexion && !importer && !gestionCompte && !OliveConnect.ACTIONS.contains(action)) {
             erreur(exchange, 404, "Action introuvable.");
             return;
         }
         var compte = connexion ? null : exigerConnexion(exchange);
         if (!connexion && compte == null) return;
-        if (importer && !compte.admin()) throw new Droits.Refus();
+        if ((importer || gestionCompte) && !compte.admin()) throw new Droits.Refus();
         String length = exchange.getRequestHeaders().getFirst("Content-Length");
         long size = length == null ? 0 : Long.parseLong(length);
         if (size <= 0 || size > (connexion ? 4096 : OliveConnect.MAX_XML_BYTES)) {
@@ -209,6 +210,8 @@ public final class Application {
         } else if (importer) {
             String filename = exchange.getRequestHeaders().getFirst("X-Filename");
             app.importer(content, filename == null ? "import.xml" : decoder(filename), false);
+        } else if (gestionCompte) {
+            app.gererCompte(compte, new Formulaire(JSON.readTree(content)), acces);
         } else {
             app.modifier(compte, action, new Formulaire(JSON.readTree(content)));
         }

@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
@@ -61,16 +62,49 @@ final class Acces {
             if (mot == null || mot.length < 12 || mot.length > 256 || !Arrays.equals(mot, confirmation)) {
                 throw new IllegalArgumentException("Mot de passe invalide ou confirmation différente.");
             }
-            Empreinte resultat = empreinte(mot);
-            Files.createDirectories(dossier);
-            Files.writeString(dossier.resolve(id), ENCODEUR.encodeToString(resultat.sel) + ":" + ENCODEUR.encodeToString(resultat.valeur));
+            enregistrer(id, mot);
         } finally {
             if (mot != null) Arrays.fill(mot, '\0');
             if (confirmation != null) Arrays.fill(confirmation, '\0');
         }
     }
 
-    boolean authentifier(String id, String mot) throws IOException {
+    void definirMotDePasse(String id, Formulaire form) throws IOException {
+        var champ = form.data().path("motDePasse");
+        if (!champ.isTextual() || champ.textValue().length() < 12 || champ.textValue().length() > 256
+                || champ.textValue().isBlank()) {
+            throw new IllegalArgumentException("Saisissez un mot de passe de 12 à 256 caractères.");
+        }
+        char[] mot = champ.textValue().toCharArray();
+        try {
+            enregistrer(id, mot);
+        } finally {
+            Arrays.fill(mot, '\0');
+        }
+    }
+
+    private synchronized void enregistrer(String id, char[] mot) throws IOException {
+        Empreinte resultat = empreinte(mot);
+        if (demo) {
+            demonstration.put(id, resultat);
+        } else {
+            Files.createDirectories(dossier);
+            Path temporaire = Files.createTempFile(dossier, ".empreinte-", ".tmp");
+            try {
+                Files.writeString(temporaire, ENCODEUR.encodeToString(resultat.sel) + ":" + ENCODEUR.encodeToString(resultat.valeur));
+                Files.move(temporaire, dossier.resolve(id), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            } finally {
+                Files.deleteIfExists(temporaire);
+            }
+        }
+        revoquerSessions(id);
+    }
+
+    synchronized void revoquerSessions(String id) {
+        sessions.values().removeIf(session -> session.compte().equals(id));
+    }
+
+    synchronized boolean authentifier(String id, String mot) throws IOException {
         if (mot.length() > 256) return false;
         Empreinte enregistree = id.matches("[A-Za-z0-9_-]{1,64}") ? lire(id) : null;
         Empreinte cible = enregistree == null ? INCONNUE : enregistree;

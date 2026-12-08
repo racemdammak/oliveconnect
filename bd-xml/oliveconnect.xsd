@@ -171,6 +171,7 @@
       <xs:element name="profil" type="ProfilType"/>
     </xs:sequence>
     <xs:attribute name="id" type="xs:ID" use="required"/>
+    <xs:attribute name="desactive" type="xs:boolean" default="false"/>
   </xs:complexType>
 
   <xs:complexType name="VarieteType">
