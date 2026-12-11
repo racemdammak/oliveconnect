@@ -90,6 +90,7 @@ final class OliveConnect implements AutoCloseable {
         save(data);
     }
 
+    // sérialisation XML
     private void peser(Document document, OliveConnectType data, Formulaire form) {
         String id = form.text("id");
         var element = Xml.byId(document, RECEPTIONS, id);
@@ -179,6 +180,7 @@ final class OliveConnect implements AutoCloseable {
         }
     }
 
+    //sérialisation XML
     synchronized byte[] exporterObjet(String action, String id) throws IOException {
         var document = xml.document(base.read());
         if (action.equals("alerte")) {
