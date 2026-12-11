@@ -710,6 +710,8 @@
 
   <!-- Racines des documents XML -->
 
+  <xs:element name="comptes" type="ComptesType"/>
+
   <xs:element name="referentiels" type="ReferentielsType"/>
 
   <xs:element name="donneesDynamiques" type="DonneesDynamiquesType"/>

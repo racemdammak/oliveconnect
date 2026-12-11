@@ -153,6 +153,7 @@ public final class Application {
                 json(exchange, 200, etat);
             }
             case "/api/export" -> xml(exchange, app.exporterBase(), "oliveconnect.xml");
+            case "/api/comptes/export" -> xml(exchange, app.exporterComptes(), "comptes.xml");
             case "/api/schema" -> xml(exchange, Xml.resource("/xml/oliveconnect.xsd"), "oliveconnect.xsd");
             case "/api/alerte" -> xml(exchange, app.exporterObjet("alerte", params.getOrDefault("id", "")), "alerte.xml");
             case "/api/pesee" -> xml(exchange, app.exporterObjet("pesee", params.getOrDefault("id", "")), "pesee.xml");

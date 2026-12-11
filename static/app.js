@@ -339,7 +339,7 @@
       ]);
     }
     return heading("Comptes et accès", "Gérez les profils et la connexion à OliveConnect.",
-      activate("compte-new","Créer un compte")) + panel("Comptes utilisateurs",
+      link("/api/comptes/export","Exporter en XML") + activate("compte-new","Créer un compte")) + panel("Comptes utilisateurs",
       table(["Identifiant","Nom","Profil","Accès","Actions"], lignes));
   }
 

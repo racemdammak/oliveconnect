@@ -203,6 +203,17 @@ final class OliveConnect implements AutoCloseable {
         return base.read();
     }
 
+    synchronized byte[] exporterComptes() throws IOException {
+        var comptes = readBase(xml.document(base.read())).getComptes();
+        var admin = new CompteType();
+        admin.setId(ADMIN.id());
+        admin.setNom(ADMIN.nom());
+        admin.setProfil(ProfilType.fromValue(ADMIN.profil()));
+        comptes.getCompte().removeIf(compte -> ADMIN.id().equalsIgnoreCase(compte.getId()));
+        comptes.getCompte().add(0, admin);
+        return xml.write(Xml.FACTORY.createComptes(comptes));
+    }
+
     synchronized byte[] rapport(LocalDate du, LocalDate au) throws IOException {
         var document = xml.document(base.read());
         var rapport = EchangesXml.rapport(document, readBase(document), du, au);
